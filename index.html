@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Integration Guide for Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <header class="bg-gradient-to-r from-emerald-600 to-teal-700 text-white py-10 px-6 shadow-md">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">API Documentation</h1>
+            <p class="mt-2 text-emerald-100 text-lg">Students ke liye Auth aur Database CRUD operations ki API's</p>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-12">
+
+        <section class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <span class="p-1.5 bg-emerald-100 text-emerald-700 rounded-lg text-sm">🔑</span> Global Configuration Details
+            </h2>
+            <p class="text-slate-600 mb-4">Ye variables aapko har request ke sath pass karne honge. Base URL aur API Key har jagah lagengi.</p>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-50 text-slate-700 font-semibold">
+                            <th class="p-3 text-sm">Variable Key</th>
+                            <th class="p-3 text-sm">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm">
+                        <tr>
+                            <td class="p-3 font-mono text-emerald-600 font-bold">BASE_URL</td>
+                            <td class="p-3 font-mono break-all text-slate-600">https://tkamgepjdnhwdqelesvk.supabase.co</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-mono text-emerald-600 font-bold">apikey</td>
+                            <td class="p-3 font-mono break-all text-slate-500 bg-slate-50 p-2 rounded block max-h-24 overflow-y-auto">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRrYW1nZXBqZG5od2RxZWxlc3ZrIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc4MTc1NzQwNSwiZXhwIjoyMDk3MzMzNDA1fQ.YeceDGJcGqczUSmaZHZUtiPdLWu5LCuh-uT7E8iL_po</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900 border-b-2 border-emerald-500 pb-2">1. Authentication Flow (User Auth)</h2>
+            <p class="text-slate-600">Pehle user register (Sign Up) hoga, phir login (Sign In) karke <strong>access_token</strong> generate karega. Is token ko aapne Redux state me save karwana hai taake aage profile aur data access ho sake.</p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-blue-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">POST</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/auth/v1/signup</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Naya User Register karein</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Headers</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-xs text-slate-700">Content-Type: application/json
+apikey: your_api_key_here</pre>
+
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Request Body (JSON)</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-sm text-slate-800"><code>{
+  "email": "test@example.com",
+  "password": "Password123!"
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-blue-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">POST</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/auth/v1/token?grant_type=password</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">User Login Setup</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Request Body (JSON)</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-sm text-slate-800"><code>{
+  "email": "test@example.com",
+  "password": "Password123!"
+}</code></pre>
+                    
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-emerald-600">Expected Response (Status: 200 OK)</h4>
+                    <pre class="bg-slate-900 text-emerald-400 p-4 rounded-lg font-mono text-xs max-h-60 overflow-y-auto"><code>{
+  "access_token": "eyJhbGciOiJFUzI1NiIs...",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "refresh_token": "j24jutjnsxfb",
+  "user": {
+    "id": "fc7bcf4c-06a5-4fbf-a9a2-9f10abbf48f8",
+    "email": "test@example.com",
+    "role": "authenticated"
+  }
+}</code></pre>
+
+                    <blockquote class="border-l-4 border-amber-500 bg-amber-50 p-4 rounded-r-lg text-sm text-amber-900">
+                        <strong>💡 Student Pro-Tip:</strong> Response me milne wala <code class="bg-amber-100 px-1 rounded font-mono text-xs">access_token</code> nikal kar aane wali tamaam database requests ke headers me <code class="bg-amber-100 px-1 rounded font-mono text-xs">Bearer your_token</code> format me set karna zaroori hai.
+                    </blockquote>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">GET</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/auth/v1/user</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Logged-In User ka Profile Data</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Required Headers</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-xs text-slate-700">apikey: your_api_key_here&#10;Authorization: Bearer your_access_token_here</pre>
+
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-emerald-600">Expected Response (Status: 200 OK)</h4>
+                    <pre class="bg-slate-900 text-emerald-400 p-4 rounded-lg font-mono text-xs max-h-60 overflow-y-auto"><code>{
+  "id": "fc7bcf4c-06a5-4fbf-a9a2-9f10abbf48f8",
+  "aud": "authenticated",
+  "email": "test@example.com",
+  "user_metadata": {
+    "email": "test@example.com",
+    "email_verified": true
+  }
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <hr class="border-slate-200" />
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold text-slate-900 border-b-2 border-emerald-500 pb-2">2. Database Operations (CRUD on Posts Table)</h2>
+            <p class="text-slate-600">Database table me records manage karne ke tareeqe. Yeh requests seedha database engine se connect karti hain.</p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-blue-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">POST</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/rest/v1/posts</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Naya Post Create karein</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Headers</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-xs text-slate-700">apikey: your_api_key_here&#10;Authorization: Bearer your_access_token_here&#10;Prefer: return=representation <span class="text-slate-400">(Taake response me created object wapis miley)</span></pre>
+
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Request Body (JSON)</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-sm text-slate-800"><code>{
+  "name": "John Doe z",
+  "description": "lorusm ispam dollar etzc..."
+}</code></pre>
+
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-emerald-600">Expected Response (Status: 201 Created)</h4>
+                    <pre class="bg-slate-900 text-emerald-400 p-4 rounded-lg font-mono text-xs"><code>[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "description": "lorusm ispam dollar etc...",
+    "created_at": "2026-06-18T06:36:09.585707"
+  }
+]</code></pre>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">GET</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/rest/v1/posts</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Saaray Posts Fetch karein</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <p class="text-sm text-slate-600">Yeh array format me saare data entries return karega.</p>
+                    
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-emerald-600">Expected Response (Status: 200 OK)</h4>
+                    <pre class="bg-slate-900 text-emerald-400 p-4 rounded-lg font-mono text-xs max-h-48 overflow-y-auto"><code>[
+  {
+    "id": 1,
+    "name": "John Doe",
+    "description": "lorusm ispam dollar etc...",
+    "created_at": "2026-06-18T06:36:09.585707"
+  },
+  {
+    "id": 4,
+    "name": "John Doe z",
+    "description": "lorusm ispam dollar etzc...",
+    "created_at": "2026-06-18T06:41:32.183308"
+  }
+]</code></pre>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-emerald-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">GET</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/rest/v1/posts?id=eq.1</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">ID ke zariye Single Post Filter karein</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm text-slate-600">URL filter parameter <code class="bg-slate-100 px-1 rounded font-mono text-xs text-rose-600">?id=eq.1</code> ka matlab hai: Sirf woh row return karo jiska <strong>ID Equal to 1</strong> ho.</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-amber-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">PATCH</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/rest/v1/posts?id=eq.1</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Mojooda Post Update karein</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-slate-500">Request Body (JSON)</h4>
+                    <pre class="bg-slate-50 p-3 rounded-lg font-mono text-sm text-slate-800"><code>{
+  "name": "John Updated"
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-rose-600 text-white px-2.5 py-1 rounded-md text-xs font-bold tracking-wider">DELETE</span>
+                        <code class="text-slate-200 text-sm font-mono break-all">/rest/v1/posts?id=eq.1</code>
+                    </div>
+                    <span class="text-slate-400 text-xs font-medium">Post Delete karein</span>
+                </div>
+                <div class="p-6">
+                    <p class="text-sm text-slate-600">Targeted ID ka database entry record poori tarah se system table layer se permanently remove ho jayega.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center mt-12 text-sm border-t border-slate-800">
+        <p>Built with ❤️ to assist programming students with clear API integrations.</p>
+    </footer>
+
+</body>
+</html>
